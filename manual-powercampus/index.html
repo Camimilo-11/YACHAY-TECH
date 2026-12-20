@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manual de usuario · Autoservicio estudiantil PowerCampus</title>
+  <style>
+    :root {
+      --bg: #f4f1ea; --surface: #fff; --ink: #1d2a2c; --muted: #5a6a6d; --line: #e3ddd0;
+      --accent: #1f6f5c; --accent-strong: #165445; --accent-soft: #e2efe9;
+      --notice: #fff1c9; --notice-ink: #5c4300; --radius: 12px;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    :focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+    .strip { background: var(--notice); color: var(--notice-ink); font-size: .88rem; text-align: center; padding: 8px 16px; border-bottom: 1px solid #ecd58a; }
+    header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header.top .wrap { padding-top: 34px; padding-bottom: 30px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+    h1 { font-family: var(--display); font-size: 2.4rem; line-height: 1.15; margin: 0 0 12px; font-weight: 600; }
+    h2 { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; font-weight: 600; }
+    h3 { font-size: 1rem; margin: 18px 0 6px; }
+    .lead { color: var(--muted); max-width: 70ch; margin: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: .9rem; color: var(--muted); }
+    .meta strong { color: var(--ink); }
+
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; padding-top: 30px; padding-bottom: 60px; align-items: start; }
+    nav.toc { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+    nav.toc p { margin: 0 0 8px 6px; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    nav.toc ol { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+    nav.toc li a { display: flex; gap: 8px; padding: 6px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .92rem; }
+    nav.toc li a::before { counter-increment: t; content: counter(t, decimal-leading-zero); color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    nav.toc li a:hover { background: var(--accent-soft); }
+    nav.toc .extra { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; font-size: .9rem; }
+    nav.toc .extra a { display: block; padding: 4px 8px; }
+
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .intro ul { margin: 6px 0 0; padding-left: 20px; }
+    .intro li { margin: 4px 0; }
+    section.step { scroll-margin-top: 16px; }
+    .step-head { display: flex; align-items: baseline; gap: 12px; }
+    .num { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .path { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 12px; font-size: .9rem; }
+    .path span { background: var(--accent-soft); color: var(--accent-strong); font-weight: 650; padding: 2px 10px; border-radius: 999px; }
+    .path i { color: var(--muted); font-style: normal; }
+    .step p { margin: 0 0 10px; }
+    .step ol, .step ul { margin: 0 0 12px; padding-left: 22px; }
+    .step li { margin: 4px 0; }
+    figure { margin: 16px 0 0; }
+    figure a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+    .note { background: #e7eff7; border: 1px solid #c8d9ea; color: #1c3c57; border-radius: 10px; padding: 10px 14px; font-size: .93rem; margin: 0 0 12px; }
+    kbd { font: 600 .85em var(--font); background: #f2efe7; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; }
+    footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .88rem; padding: 18px 0; }
+    footer p { margin: 0 0 4px; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      nav.toc { position: static; }
+      h1 { font-size: 1.9rem; }
+      .card { padding: 18px; }
+    }
+    @media print {
+      .strip, nav.toc { display: none; }
+      .layout { display: block; }
+      .card { break-inside: avoid; border-color: #bbb; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="strip" role="note"><strong>Manual elaborado como ejercicio académico</strong> · No es documentación oficial de Yachay Tech ni de Ellucian</div>
+
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">Manual de usuario</p>
+      <h1>Autoservicio estudiantil PowerCampus</h1>
+      <p class="lead">Guía paso a paso de las pantallas principales del autoservicio para alumnos (PowerCampus Self-Service 8.7.1): acceso, opciones de Inicio, Inscripciones y Clases.</p>
+      <div class="meta">
+        <span><strong>Elaborado por:</strong> Camilo Vásquez</span>
+        <span><strong>Cuenta de ejemplo:</strong> camilo.vasquez</span>
+        <span><strong>Periodo de las capturas:</strong> 2026/SEMESTRE 02</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <nav class="toc" aria-label="Contenido">
+      <p>Contenido</p>
+      <ol>
+        <li><a href="#login">Inicio de sesión</a></li>
+        <li><a href="#carrito">Carrito</a></li>
+        <li><a href="#solicitud-admision">Solicitud de Admisión</a></li>
+        <li><a href="#estatus-solicitud">Estatus de Solicitud</a></li>
+        <li><a href="#lista-verificacion">Lista de Verificación</a></li>
+        <li><a href="#inscripciones">Inscripciones</a></li>
+        <li><a href="#cursos-tradicionales">Cursos Tradicionales</a></li>
+        <li><a href="#educacion-continua">Educación Continua</a></li>
+        <li><a href="#plan-academico">Plan Académico</a></li>
+        <li><a href="#clases">Clases</a></li>
+      </ol>
+      <div class="extra"><a href="../">Ver la demo de la interfaz →</a></div>
+    </nav>
+
+    <main>
+      <section class="card intro" aria-labelledby="navegacion">
+        <h2 id="navegacion">Cómo se organiza la pantalla</h2>
+        <ul>
+          <li><strong>Barra superior:</strong> muestra «Bienvenido (usuario)» y los enlaces Sistema Integrado de Gestión Académica, Carrito, Ayuda y Cerrar sesión.</li>
+          <li><strong>Pestañas principales:</strong> Inicio, Inscripciones, Clases, Finanzas, Calificaciones, Buscar y Mi Perfil.</li>
+          <li><strong>Subpestañas:</strong> debajo de cada pestaña aparecen sus opciones (por ejemplo, en Inicio: Carrito, Solicitud de Admisión, Estatus de Solicitud de Admisión y Lista de Verificación).</li>
+          <li><strong>Panel lateral:</strong> en algunas pantallas hay un panel a la izquierda con «Opciones» o «Enlaces» relacionados.</li>
+        </ul>
+        <p class="note" style="margin-top:14px">Haga clic en cualquier captura para verla en tamaño completo.</p>
+      </section>
+
+      <section class="card step" id="login" aria-labelledby="t1">
+        <div class="step-head"><span class="num">01</span><h2 id="t1">Inicio de sesión</h2></div>
+        <p class="path"><span>autoservicio.yachaytech.edu.ec</span><i>›</i><span>Acceso</span></p>
+        <ol>
+          <li>Abra el autoservicio en el navegador.</li>
+          <li>En el recuadro <strong>Acceso</strong> (izquierda), escriba su <strong>Usuario</strong> institucional, por ejemplo <kbd>camilo.vasquez</kbd>.</li>
+          <li>Escriba su <strong>Contraseña</strong> y pulse <strong>Acceso</strong>.</li>
+          <li>Si no recuerda la contraseña, use el enlace <strong>Olvidé Mi Contraseña</strong>.</li>
+        </ol>
+        <p>Sin iniciar sesión ya se puede usar el panel <strong>Alumnos</strong>, con los enlaces Buscar Cursos e Inscripciones.</p>
+        <figure>
+          <a href="capturas/01-login.png" target="_blank" rel="noopener"><img src="capturas/01-login.png" alt="Página de inicio del autoservicio con el recuadro Acceso (Usuario, Contraseña, botón Acceso y enlace Olvidé Mi Contraseña) y el panel Alumnos." width="1905" height="1024" loading="lazy"></a>
+          <figcaption>Figura 1. Página de inicio y recuadro de acceso. El campo de contraseña se dejó vacío en la captura.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="carrito" aria-labelledby="t2">
+        <div class="step-head"><span class="num">02</span><h2 id="t2">Carrito</h2></div>
+        <p class="path"><span>Inicio</span><i>›</i><span>Carrito</span></p>
+        <p>Muestra las secciones de curso que el alumno agregó para inscribirse. También se abre desde el enlace <strong>Carrito</strong> de la barra superior.</p>
+        <ul>
+          <li>Si no hay secciones, aparece «Su carrito está vacío».</li>
+          <li>El enlace <strong>Buscar Cursos</strong> lleva a la búsqueda para agregar secciones al carrito.</li>
+        </ul>
+        <figure>
+          <a href="capturas/02-carrito.png" target="_blank" rel="noopener"><img src="capturas/02-carrito.png" alt="Pantalla Carrito con el mensaje Su carrito está vacío y el enlace Buscar Cursos." width="1903" height="946" loading="lazy"></a>
+          <figcaption>Figura 2. Carrito vacío.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="solicitud-admision" aria-labelledby="t3">
+        <div class="step-head"><span class="num">03</span><h2 id="t3">Solicitud de Admisión</h2></div>
+        <p class="path"><span>Inicio</span><i>›</i><span>Solicitud de Admisión</span></p>
+        <p>Permite enviar una solicitud de admisión cuando la institución tiene el proceso abierto. Fuera de ese periodo se muestra: «En este momento, no estamos aceptando solicitudes de admisión. Intente más tarde».</p>
+        <figure>
+          <a href="capturas/03-solicitud-admision.png" target="_blank" rel="noopener"><img src="capturas/03-solicitud-admision.png" alt="Pantalla Solicitud de Admisión con el aviso de que no se aceptan solicitudes por el momento." width="1918" height="961" loading="lazy"></a>
+          <figcaption>Figura 3. Solicitud de Admisión sin proceso abierto.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="estatus-solicitud" aria-labelledby="t4">
+        <div class="step-head"><span class="num">04</span><h2 id="t4">Estatus de Solicitud de Admisión</h2></div>
+        <p class="path"><span>Inicio</span><i>›</i><span>Estatus de Solicitud de Admisión</span></p>
+        <p>Muestra los últimos datos de las solicitudes de admisión enviadas. Si no hay ninguna, indica que no existen solicitudes en el historial; una solicitud recién enviada puede tardar en aparecer.</p>
+        <figure>
+          <a href="capturas/04-estatus-solicitud.png" target="_blank" rel="noopener"><img src="capturas/04-estatus-solicitud.png" alt="Pantalla Estatus de Solicitud de Admisión sin solicitudes en el historial." width="1914" height="961" loading="lazy"></a>
+          <figcaption>Figura 4. Estatus de solicitudes sin registros.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="lista-verificacion" aria-labelledby="t5">
+        <div class="step-head"><span class="num">05</span><h2 id="t5">Lista de Verificación</h2></div>
+        <p class="path"><span>Inicio</span><i>›</i><span>Lista de Verificación</span></p>
+        <p>Reúne las tareas asignadas a la cuenta del alumno.</p>
+        <h3>Panel izquierdo</h3>
+        <ul>
+          <li><strong>Tareas:</strong> Incompletas, Completas, Rechazadas y Anuladas.</li>
+          <li><strong>Opciones:</strong> «Desplegar Tareas de» (por ejemplo, Últimos 3 Meses) con el botón <strong>Ver</strong>, y «Resultados Por Página» con el botón <strong>Mostrar</strong>.</li>
+          <li><strong>Leyenda:</strong> el punto rojo marca los campos requeridos.</li>
+        </ul>
+        <h3>Acciones sobre una tarea</h3>
+        <ul>
+          <li><strong>Completar Acción:</strong> indicar «Terminado Por» (con <strong>Buscar</strong>), la Fecha de Término (dd/MM/yyyy) y la Hora (H:mm); luego <strong>Guardar</strong> o <strong>Anular</strong>.</li>
+          <li><strong>Anular Acción:</strong> elegir la Razón (por ejemplo, Disposición de Autor) y guardar.</li>
+          <li><strong>Rechazar Acción:</strong> registrar el rechazo de la tarea.</li>
+        </ul>
+        <figure>
+          <a href="capturas/05-lista-verificacion.png" target="_blank" rel="noopener"><img src="capturas/05-lista-verificacion.png" alt="Pantalla Lista de Verificación – Tareas Incompletas con el panel de opciones y los formularios Completar, Anular y Rechazar Acción." width="1912" height="960" loading="lazy"></a>
+          <figcaption>Figura 5. Lista de Verificación – Tareas Incompletas.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="inscripciones" aria-labelledby="t6">
+        <div class="step-head"><span class="num">06</span><h2 id="t6">Inscripciones</h2></div>
+        <p class="path"><span>Inscripciones</span></p>
+        <p>Desde esta pestaña se inscriben cursos de Educación Continua y, después de autenticarse, cursos Tradicionales. También se consulta el plan académico.</p>
+        <p>Subpestañas: <strong>Cursos Tradicionales</strong>, <strong>Educación Continua</strong> y <strong>Plan Académico</strong>.</p>
+        <figure>
+          <a href="capturas/06-inscripciones.png" target="_blank" rel="noopener"><img src="capturas/06-inscripciones.png" alt="Pantalla de la pestaña Inscripciones con su texto de presentación y las subpestañas." width="1918" height="961" loading="lazy"></a>
+          <figcaption>Figura 6. Pestaña Inscripciones.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="cursos-tradicionales" aria-labelledby="t7">
+        <div class="step-head"><span class="num">07</span><h2 id="t7">Cursos Tradicionales</h2></div>
+        <p class="path"><span>Inscripciones</span><i>›</i><span>Cursos Tradicionales</span></p>
+        <p>Es la inscripción en las secciones regulares del periodo.</p>
+        <p class="note">Si la cuenta está en <strong>Lista de Suspensión</strong>, la pantalla muestra cada retención con su fecha (en la captura: Ficha Socioeconómica y Matrícula Diferenciada, del 07/12/2026) y no permite inscribirse hasta resolverlas.</p>
+        <p>El panel <strong>Enlaces</strong> lleva a Búsqueda de Sección, Plan Académico y Ver Horario.</p>
+        <figure>
+          <a href="capturas/07-cursos-tradicionales.png" target="_blank" rel="noopener"><img src="capturas/07-cursos-tradicionales.png" alt="Pantalla Cursos Tradicionales con el aviso de cuenta en Lista de Suspensión y dos retenciones del 07/12/2026." width="1903" height="961" loading="lazy"></a>
+          <figcaption>Figura 7. Cursos Tradicionales con la cuenta en Lista de Suspensión.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="educacion-continua" aria-labelledby="t8">
+        <div class="step-head"><span class="num">08</span><h2 id="t8">Educación Continua</h2></div>
+        <p class="path"><span>Inscripciones</span><i>›</i><span>Educación Continua</span></p>
+        <p>La inscripción sigue cuatro pasos, que se ven en la parte superior:</p>
+        <ol>
+          <li><strong>Identifíquese</strong> (ya cumplido al iniciar sesión).</li>
+          <li><strong>Revise Horario:</strong> revisar los «Cursos por Agregar» del carrito.</li>
+          <li><strong>Terminado.</strong></li>
+          <li><strong>Completado.</strong></li>
+        </ol>
+        <p>Use <strong>Anterior</strong> y <strong>Siguiente</strong> para moverse entre pasos. Si el carrito está vacío, el enlace <strong>Buscar Cursos</strong> permite agregar secciones.</p>
+        <figure>
+          <a href="capturas/08-educacion-continua.png" target="_blank" rel="noopener"><img src="capturas/08-educacion-continua.png" alt="Pantalla Educación Continua con los pasos Identifíquese, Revise Horario, Terminado y Completado, y el carrito vacío." width="1903" height="958" loading="lazy"></a>
+          <figcaption>Figura 8. Educación Continua en el paso Revise Horario.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="plan-academico" aria-labelledby="t9">
+        <div class="step-head"><span class="num">09</span><h2 id="t9">Plan Académico</h2></div>
+        <p class="path"><span>Inscripciones</span><i>›</i><span>Plan Académico</span></p>
+        <p>Muestra el nivel y el programa del alumno. En la captura: <strong>Pregrado</strong> › <strong>3ER NIVEL/Computación</strong>.</p>
+        <p>El panel <strong>Enlaces</strong> lleva a Inscripción y Búsqueda de Sección.</p>
+        <figure>
+          <a href="capturas/09-plan-academico.png" target="_blank" rel="noopener"><img src="capturas/09-plan-academico.png" alt="Pantalla Plan Académico con Pregrado y 3ER NIVEL/Computación." width="1918" height="960" loading="lazy"></a>
+          <figcaption>Figura 9. Plan Académico.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card step" id="clases" aria-labelledby="t10">
+        <div class="step-head"><span class="num">10</span><h2 id="t10">Clases</h2></div>
+        <p class="path"><span>Clases</span></p>
+        <p>Desde esta pestaña el alumno consulta su horario de cursos y sus solicitudes de permiso. Los docentes, además, consultan listas de clase y configuran sus secciones.</p>
+        <p>Subpestañas: <strong>Horario</strong> y <strong>Solicitud de Permisos</strong>.</p>
+        <figure>
+          <a href="capturas/10-clases.png" target="_blank" rel="noopener"><img src="capturas/10-clases.png" alt="Pantalla de la pestaña Clases con su texto de presentación y las subpestañas Horario y Solicitud de Permisos." width="1903" height="955" loading="lazy"></a>
+          <figcaption>Figura 10. Pestaña Clases.</figcaption>
+        </figure>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Manual de usuario · Autoservicio estudiantil PowerCampus</strong> — elaborado por Camilo Vásquez como ejercicio académico.</p>
+      <p>No es documentación oficial. PowerCampus y Ellucian son marcas de sus respectivos dueños.</p>
+    </div>
+  </footer>
+</body>
+</html>
