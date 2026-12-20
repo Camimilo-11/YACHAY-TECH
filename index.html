@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Demo de interfaz de un portal académico estudiantil. Proyecto académico sin backend.">
+  <title>Portal Académico – Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f5c'/%3E%3Cpath d='M8 10.5c3-1.4 5.7-1.4 8 0v12c-2.3-1.4-5-1.4-8 0zM16 10.5c2.3-1.4 5-1.4 8 0v12c-3-1.4-5.7-1.4-8 0z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <div class="demo-strip" role="note">
+    <strong>Proyecto académico de interfaz</strong>
+    <span aria-hidden="true">·</span> No es el sistema oficial de Yachay Tech
+    <span aria-hidden="true">·</span> Datos de ejemplo, sin backend
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#/" aria-label="Portal Académico, inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8"></rect>
+          <path d="M8 10.5c3-1.4 5.7-1.4 8 0v12c-2.3-1.4-5-1.4-8 0zM16 10.5c2.3-1.4 5-1.4 8 0v12c-3-1.4-5.7-1.4-8 0z"></path>
+        </svg>
+        <span class="brand-name">Portal Académico</span>
+        <span class="badge">Demo</span>
+      </a>
+      <div class="user-area" id="userArea"></div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <div class="wrap"><ul class="tab-list" id="tabs"></ul></div>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Portal Académico · Demo</strong> — interfaz recreada para un ejercicio académico. No es el sistema oficial de Yachay Tech.</p>
+      <p>Sitio estático sin backend: ningún dato se envía ni se guarda.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
